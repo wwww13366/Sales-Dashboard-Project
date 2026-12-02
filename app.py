@@ -15,16 +15,17 @@ st.set_page_config(page_title="Sales Dashboard", page_icon=":bar_chart:", layout
 # ---- READ EXCEL ----
 @st.cache_data
 def get_data_from_excel():
-    df = pd.read_excel(
-        io="supermarkt_sales.xlsx",
-        engine="openpyxl",
-        sheet_name="Sales",
-        skiprows=3,
-        usecols="B:R",
-        nrows=1000,
-    )
-    # Add 'hour' column to dataframe
-    df["hour"] = pd.to_datetime(df["Time"], format="%H:%M:%S").dt.hour
+    df = pd.read_csv("supermarkt_sales.csv")
+    
+    # 1. 修正时间格式：去掉 format，让 pandas 自己智能解析带 PM 的时间
+    df["hour"] = pd.to_datetime(df["Time"]).dt.hour
+    
+    # 2. 列名易容术：把新数据里的列名，改成原代码认识的列名
+    df.rename(columns={
+        "Customer type": "Customer_type", 
+        "Sales": "Total"
+    }, inplace=True)
+    
     return df
 
 df = get_data_from_excel()
@@ -115,9 +116,27 @@ fig_hourly_sales.update_layout(
 
 
 left_column, right_column = st.columns(2)
-left_column.plotly_chart(fig_hourly_sales, use_container_width=True)
-right_column.plotly_chart(fig_product_sales, use_container_width=True)
+left_column.plotly_chart(fig_hourly_sales, width='stretch')
+right_column.plotly_chart(fig_product_sales, width='stretch')
 
+
+st.markdown("""---""") # 画一条分割线
+
+# --- 新增：按性别划分的销售额饼图 ---
+# 1. 按性别分组，计算总销售额
+sales_by_gender = df_selection.groupby(by=["Gender"])[["Total"]].sum().reset_index()
+
+# 2. 用 Plotly 画饼图
+fig_gender_pie = px.pie(
+    sales_by_gender,
+    values="Total", 
+    names="Gender", 
+    title="<b>按性别划分的销售额占比</b>",
+    color_discrete_sequence=px.colors.sequential.RdBu
+)
+
+# 3. 在网页上展示饼图（统一使用最新的 width='stretch'）
+st.plotly_chart(fig_gender_pie, width='stretch')
 
 # ---- HIDE STREAMLIT STYLE ----
 hide_st_style = """
