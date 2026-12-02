@@ -1,41 +1,21 @@
+# 销售数据交互式看板 (Sales Dashboard)
 
-# Interactive Dashboard with Python – Streamlit
+## 📌 项目简介
+基于 Python + Streamlit + Plotly 构建的销售数据交互式分析看板。该项目支持用户通过侧边栏进行多维度（城市、客户类型、性别）数据筛选，并实时联动更新核心 KPI 与可视化图表。
 
-Sales Dashboard built-in Python and the Streamlit library to visualize Excel data.
+## 🛠️ 技术栈
+* **语言**：Python
+* **数据处理**：Pandas
+* **可视化**：Plotly
+* **Web 框架**：Streamlit
 
-## Video Tutorial
-[![YouTube Video](https://img.youtube.com/vi/Sb0A9i6d320/0.jpg)](https://youtu.be/Sb0A9i6d320)
+## ⚙️ 我的核心工作与改造点
+1. **真实数据接入**：将原有示例数据替换为 Kaggle 公开的电商超市销售数据集（约 1000 条记录），完成了真实业务场景下的数据读取。
+2. **数据清洗与转换**：使用 Pandas 解析了包含 `AM/PM` 的时间戳格式，提取小时特征（`hour`）用于趋势分析；并通过 `rename` 方法统一了数据字段名，确保底层代码的稳定运行。
+3. **功能拓展**：在原项目基础上，独立编写代码新增了“按性别划分的销售额占比”饼图，并实现了图表随左侧筛选器实时联动的交互功能。
+4. **环境排错**：解决了 Windows 下 Python 3.14 导致的底层 C++ 编译报错和依赖缺失问题，最终在稳定的 Python 3.12 环境下成功部署运行。
 
-## Run the app
-```Powershell
-# vanilla terminal
-streamlit run app.py
-
-# quit
-ctrl-c
-```
-
-## Demo
-Sales Dashboard: https://www.salesdashboard.pythonandvba.com/
-
-## Screenshot
-![Dashboard Screenshot](./Dashboard_Sample.png)
-
-## Learn Excel Automation with Python
-If this repo helped you, my [Excel Automation Course](https://pythonandvba.com/excel-automation-course/) teaches the full workflow from zero: Python for Excel users, xlwings, pandas and real projects.
-
-Also check out my other [tools and templates](https://pythonandvba.com/solutions).
-
-## Connect with Me
-- **YouTube:** [CodingIsFun](https://youtube.com/c/CodingIsFun)
-- **Website:** [PythonAndVBA](https://pythonandvba.com)
-- **LinkedIn:** [Sven Bosau](https://www.linkedin.com/in/sven-bosau/)
-- **Contact:** [Get in Touch](https://pythonandvba.com/contact)
-## ☕️ Support My Work
-Love my content and want to show appreciation? Why not [buy me a coffee](https://pythonandvba.com/coffee-donation) to fuel my creative engine? Your support means the world to me! 😊
-
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://pythonandvba.com/coffee-donation)
-
-## 💌 Feedback
-Got some thoughts or suggestions? Don't hesitate to reach out to me at contact@pythonandvba.com. I'd love to hear from you! 💡
-![Logo](https://www.pythonandvba.com/banner-img)
+## 🚀 如何本地运行
+1. 克隆仓库：`git clone 你的仓库地址`
+2. 安装依赖：`pip install -r requirements.txt`
+3. 启动应用：`streamlit run app.py`
