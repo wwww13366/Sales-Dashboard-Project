@@ -1,21 +1,24 @@
-# 销售数据交互式看板 (Sales Dashboard)
+# Sales Dashboard (销售数据交互式看板)
 
-## 📌 项目简介
+> An interactive sales data dashboard built with Python, Streamlit, and Plotly. 
+> Supports multi-dimensional filtering and real-time visualization.
+
+## 📌 项目简介 (Project Overview)
 基于 Python + Streamlit + Plotly 构建的销售数据交互式分析看板。该项目支持用户通过侧边栏进行多维度（城市、客户类型、性别）数据筛选，并实时联动更新核心 KPI 与可视化图表。
 
-## 🛠️ 技术栈
-* **语言**：Python
-* **数据处理**：Pandas
-* **可视化**：Plotly
-* **Web 框架**：Streamlit
+## 🛠️ 技术栈 (Tech Stack)
+* **Language**: Python
+* **Data Processing**: Pandas
+* **Visualization**: Plotly
+* **Web Framework**: Streamlit
 
-## ⚙️ 我的核心工作与改造点
-1. **真实数据接入**：将原有示例数据替换为 Kaggle 公开的电商超市销售数据集（约 1000 条记录），完成了真实业务场景下的数据读取。
-2. **数据清洗与转换**：使用 Pandas 解析了包含 `AM/PM` 的时间戳格式，提取小时特征（`hour`）用于趋势分析；并通过 `rename` 方法统一了数据字段名，确保底层代码的稳定运行。
-3. **功能拓展**：在原项目基础上，独立编写代码新增了“按性别划分的销售额占比”饼图，并实现了图表随左侧筛选器实时联动的交互功能。
-4. **环境排错**：解决了 Windows 下 Python 3.14 导致的底层 C++ 编译报错和依赖缺失问题，最终在稳定的 Python 3.12 环境下成功部署运行。
+## ⚙️ 我的核心工作与改造点 (My Contributions)
+1. **Data Integration**: 将原有示例数据替换为 Kaggle 公开的超市销售数据集（约 1000 条记录）。
+2. **Data Cleaning**: 使用 Pandas 解析了包含 `AM/PM` 的时间戳格式并提取小时特征；通过 `rename` 方法统一了数据字段名。
+3. **Feature Expansion**: 独立编写代码新增了“按性别划分的销售额占比”饼图，实现图表与筛选器实时联动。
+4. **Troubleshooting**: 解决了 Windows 下 Python 3.14 导致的底层 C++ 编译报错和依赖缺失问题，最终在 Python 3.12 环境下成功部署。
 
-## 🚀 如何本地运行
-1. 克隆仓库：`git clone 你的仓库地址`
-2. 安装依赖：`pip install -r requirements.txt`
-3. 启动应用：`streamlit run app.py`
+## 🚀 如何运行 (Quick Start)
+1. Clone the repository: `git clone 你的仓库地址`
+2. Install dependencies: `pip install -r requirements.txt`
+3. Run the app: `streamlit run app.py`
