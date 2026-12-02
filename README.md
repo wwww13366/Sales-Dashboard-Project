@@ -22,3 +22,4 @@
 1. Clone the repository: `git clone 你的仓库地址`
 2. Install dependencies: `pip install -r requirements.txt`
 3. Run the app: `streamlit run app.py`
+本项目基于 Sven-Bo/streamlit-sales-dashboard 修改，遵循 MIT 许可证。
